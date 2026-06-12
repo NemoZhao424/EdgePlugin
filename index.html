@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页金句</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">📝 网页金句</h1>
+    
+    <div class="input-section">
+      <label for="text-input">输入文字内容：</label>
+      <textarea id="text-input" placeholder="在此粘贴从网页复制的文字..."></textarea>
+    </div>
+
+    <div class="style-section">
+      <label>选择风格：</label>
+      <div class="style-options">
+        <button class="style-btn active" data-style="simple">简洁白</button>
+        <button class="style-btn" data-style="dark">经典黑</button>
+        <button class="style-btn" data-style="warm">暖色温馨</button>
+        <button class="style-btn" data-style="green">清新绿意</button>
+      </div>
+    </div>
+
+    <button class="generate-btn" id="generate-btn">生成图片</button>
+
+    <div class="preview-section" id="preview-section" style="display: none;">
+      <h3>预览效果：</h3>
+      <div class="canvas-container">
+        <canvas id="output-canvas"></canvas>
+      </div>
+      <button class="download-btn" id="download-btn">下载图片</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
