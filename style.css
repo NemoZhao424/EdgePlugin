@@ -6,7 +6,7 @@
 
 body {
   width: 400px;
-  min-height: 500px;
+  min-height: 600px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 20px;
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
@@ -22,10 +22,18 @@ body {
 .title {
   text-align: center;
   color: #333;
-  font-size: 24px;
-  margin-bottom: 20px;
+  font-size: 22px;
+  margin-bottom: 4px;
 }
 
+.version {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+/* 输入区 */
 .input-section {
   margin-bottom: 15px;
 }
@@ -33,18 +41,18 @@ body {
 .input-section label {
   display: block;
   color: #666;
-  font-size: 14px;
-  margin-bottom: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
 }
 
 #text-input {
   width: 100%;
-  height: 120px;
-  padding: 12px;
+  height: 100px;
+  padding: 10px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   resize: none;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   transition: border-color 0.3s;
 }
@@ -56,32 +64,36 @@ body {
 
 #text-input::placeholder {
   color: #ccc;
+  font-size: 12px;
 }
 
+
+
+/* 风格选择 */
 .style-section {
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .style-section label {
   display: block;
   color: #666;
-  font-size: 14px;
-  margin-bottom: 10px;
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
 .style-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .style-btn {
-  padding: 8px 16px;
+  padding: 6px 12px;
   border: 2px solid #e0e0e0;
-  border-radius: 20px;
+  border-radius: 16px;
   background: white;
   color: #666;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -97,17 +109,168 @@ body {
   border-color: transparent;
 }
 
+/* 高级设置 */
+.advanced-section {
+  margin-bottom: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.advanced-header {
+  padding: 10px 12px;
+  background: #f8f8f8;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #555;
+  user-select: none;
+}
+
+.advanced-header:hover {
+  background: #f0f0f0;
+}
+
+.toggle-icon {
+  font-size: 10px;
+  transition: transform 0.3s;
+}
+
+.advanced-content {
+  padding: 12px;
+  display: none;
+}
+
+.advanced-content.show {
+  display: block;
+}
+
+.setting-group {
+  margin-bottom: 12px;
+}
+
+.setting-group:last-child {
+  margin-bottom: 0;
+}
+
+.setting-group label {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.setting-group input[type="range"] {
+  width: 100%;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  outline: none;
+}
+
+.setting-group input[type="text"],
+.setting-group input[type="file"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.setting-group input[type="text"]:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* 颜色选择器 */
+.color-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-label {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0 !important;
+  cursor: pointer;
+}
+
+.color-label input[type="color"] {
+  width: 30px;
+  height: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+#text-color-display {
+  font-family: monospace;
+  font-size: 12px;
+  color: #888;
+}
+
+/* 对齐按钮 */
+.align-options {
+  display: flex;
+  gap: 6px;
+}
+
+.align-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: white;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.align-btn:hover {
+  border-color: #667eea;
+}
+
+.align-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* 清除按钮 */
+.clear-btn {
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: #f0f0f0;
+  color: #888;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e0e0e0;
+}
+
+/* 主按钮 */
 .generate-btn {
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 10px;
 }
 
 .generate-btn:hover {
@@ -115,22 +278,23 @@ body {
   box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
 }
 
+/* 预览区 */
 .preview-section {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid #eee;
 }
 
 .preview-section h3 {
   color: #333;
-  font-size: 14px;
-  margin-bottom: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
 }
 
 .canvas-container {
   width: 100%;
   overflow-y: auto;
-  max-height: 400px;
+  max-height: 350px;
   border-radius: 8px;
   padding: 10px;
   background: #f5f5f5;
@@ -144,15 +308,37 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+/* 下载选项 */
+.download-options {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.download-options label {
+  color: #666;
+  font-size: 12px;
+}
+
+#export-format {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 12px;
+  background: white;
+}
+
 .download-btn {
   width: 100%;
-  margin-top: 15px;
-  padding: 12px;
+  margin-top: 10px;
+  padding: 11px;
   background: #4CAF50;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
@@ -160,4 +346,24 @@ body {
 
 .download-btn:hover {
   background: #45a049;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
 }
