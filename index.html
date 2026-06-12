@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>网页金句 v2.0</title>
+  <title>网页金句 v3.0</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <h1 class="title">📝 网页金句</h1>
-    <p class="version">v2.0 - 增强版</p>
+    <p class="version">v3.0 - 专业版</p>
+
+    <!-- 图片尺寸选择 -->
+    <div class="aspect-section">
+      <label>图片尺寸：</label>
+      <div class="aspect-options">
+        <button class="aspect-btn active" data-aspect="vertical" title="竖版（适合手机）">⬤</button>
+        <button class="aspect-btn" data-aspect="square" title="方形（适合社交）">◉</button>
+        <button class="aspect-btn" data-aspect="horizontal" title="横版（适合电脑）">◈</button>
+      </div>
+      <span class="aspect-label">竖版</span>
+    </div>
 
     <!-- 文字输入区 -->
     <div class="input-section">
@@ -25,6 +36,32 @@
         <button class="style-btn" data-style="dark">经典黑</button>
         <button class="style-btn" data-style="warm">暖色温馨</button>
         <button class="style-btn" data-style="green">清新绿意</button>
+        <button class="style-btn custom-style" data-style="custom">自定义</button>
+      </div>
+      <div class="custom-style-save">
+        <input type="text" id="style-name" placeholder="保存为新风格">
+        <button id="save-style-btn">💾 保存风格</button>
+        <button id="load-style-btn">📂 加载风格</button>
+      </div>
+    </div>
+
+    <!-- 渐变效果 -->
+    <div class="gradient-section">
+      <label>
+        <input type="checkbox" id="enable-gradient">
+        启用文字渐变效果
+      </label>
+      <div class="gradient-options" id="gradient-options" style="display: none;">
+        <label>渐变颜色1：</label>
+        <input type="color" id="gradient-color1" value="#667eea">
+        <label>渐变颜色2：</label>
+        <input type="color" id="gradient-color2" value="#764ba2">
+        <div class="gradient-presets">
+          <button class="preset-btn" data-preset="sunset">🌅 日落</button>
+          <button class="preset-btn" data-preset="ocean">🌊 海洋</button>
+          <button class="preset-btn" data-preset="forest">🌲 森林</button>
+          <button class="preset-btn" data-preset="fire">🔥 烈焰</button>
+        </div>
       </div>
     </div>
 
@@ -50,6 +87,18 @@
               <span id="text-color-display">#333333</span>
             </label>
           </div>
+        </div>
+
+        <!-- 字体选择 -->
+        <div class="setting-group">
+          <label>字体样式：</label>
+          <select id="font-family">
+            <option value="default">默认字体</option>
+            <option value="serif">宋体（衬线）</option>
+            <option value="kai">楷体</option>
+            <option value="bold">粗体</option>
+            <option value="italic">斜体</option>
+          </select>
         </div>
 
         <!-- 排版样式 -->
@@ -102,7 +151,39 @@
           <option value="webp">WebP（现代格式）</option>
         </select>
       </div>
+      <div class="share-options">
+        <button class="share-btn" id="share-wechat" title="分享到微信">💬 微信</button>
+        <button class="share-btn" id="share-weibo" title="分享到微博">📢 微博</button>
+        <button class="share-btn" id="share-qq" title="分享到QQ">💭 QQ</button>
+      </div>
       <button class="download-btn" id="download-btn">💾 下载图片</button>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="history-section">
+      <div class="history-header" id="history-toggle">
+        <span>📜 历史记录</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="history-content" id="history-content" style="display: none;">
+        <div id="history-list"></div>
+        <button id="clear-history-btn">🗑️ 清空历史</button>
+      </div>
+    </div>
+
+    <!-- 批量处理 -->
+    <div class="batch-section">
+      <div class="batch-header" id="batch-toggle">
+        <span>📦 批量处理</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="batch-content" id="batch-content" style="display: none;">
+        <textarea id="batch-input" placeholder="每行一条金句，批量生成图片..."></textarea>
+        <button id="batch-generate-btn">🚀 批量生成</button>
+        <div id="batch-progress"></div>
+        <button id="download-all-btn" style="display: none;">📥 下载全部图片</button>
+        <p class="batch-tip">💡 提示：生成的图片会按顺序保存在浏览器默认下载目录，文件名格式：金句_1_时间戳.png</p>
+      </div>
     </div>
   </div>
 

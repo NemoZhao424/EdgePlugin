@@ -5,14 +5,15 @@
 }
 
 body {
-  width: 400px;
-  min-height: 600px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
 }
 
 .container {
+  max-width: 420px;
+  margin: 0 auto;
   background: white;
   border-radius: 16px;
   padding: 20px;
@@ -20,17 +21,61 @@ body {
 }
 
 .title {
+  font-size: 24px;
   text-align: center;
   color: #333;
-  font-size: 22px;
   margin-bottom: 4px;
 }
 
 .version {
   text-align: center;
-  color: #999;
-  font-size: 11px;
-  margin-bottom: 16px;
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+/* 图片尺寸选择 */
+.aspect-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.aspect-section label {
+  font-weight: 500;
+  color: #555;
+}
+
+.aspect-options {
+  display: flex;
+  gap: 8px;
+}
+
+.aspect-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.aspect-btn:hover {
+  border-color: #667eea;
+}
+
+.aspect-btn.active {
+  border-color: #667eea;
+  background: #f0f0ff;
+}
+
+.aspect-label {
+  font-size: 12px;
+  color: #666;
 }
 
 /* 输入区 */
@@ -40,34 +85,31 @@ body {
 
 .input-section label {
   display: block;
-  color: #666;
-  font-size: 13px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
 }
 
-#text-input {
+.input-section textarea {
   width: 100%;
-  height: 100px;
-  padding: 10px;
+  height: 80px;
+  padding: 12px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 10px;
   resize: none;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  font-family: inherit;
   transition: border-color 0.3s;
 }
 
-#text-input:focus {
+.input-section textarea:focus {
   outline: none;
   border-color: #667eea;
 }
 
-#text-input::placeholder {
-  color: #ccc;
-  font-size: 12px;
+.input-section textarea::placeholder {
+  color: #999;
 }
-
-
 
 /* 风格选择 */
 .style-section {
@@ -76,61 +118,134 @@ body {
 
 .style-section label {
   display: block;
-  color: #666;
-  font-size: 13px;
   margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
 }
 
 .style-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .style-btn {
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: 2px solid #e0e0e0;
-  border-radius: 16px;
+  border-radius: 20px;
   background: white;
-  color: #666;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .style-btn:hover {
   border-color: #667eea;
-  color: #667eea;
 }
 
 .style-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  background: #667eea;
   color: white;
-  border-color: transparent;
+}
+
+.style-btn.custom-style.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.custom-style-save {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.custom-style-save input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.custom-style-save button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #667eea;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 渐变效果 */
+.gradient-section {
+  margin-bottom: 15px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.gradient-section label {
+  font-weight: 500;
+  color: #555;
+}
+
+.gradient-options {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.gradient-options input[type="color"] {
+  width: 40px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.preset-btn {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  background: #f0f0f0;
 }
 
 /* 高级设置 */
 .advanced-section {
   margin-bottom: 15px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
 }
 
-.advanced-header {
-  padding: 10px 12px;
-  background: #f8f8f8;
-  cursor: pointer;
+.advanced-header,
+.history-header,
+.batch-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  color: #555;
-  user-select: none;
+  padding: 10px 12px;
+  background: #667eea;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
 }
 
-.advanced-header:hover {
-  background: #f0f0f0;
+.history-header {
+  background: #5a6fd6;
+}
+
+.batch-header {
+  background: #4a5fc4;
 }
 
 .toggle-icon {
@@ -138,17 +253,21 @@ body {
   transition: transform 0.3s;
 }
 
-.advanced-content {
-  padding: 12px;
-  display: none;
+.toggle-icon.rotated {
+  transform: rotate(180deg);
 }
 
-.advanced-content.show {
-  display: block;
+.advanced-content,
+.history-content,
+.batch-content {
+  margin-top: 10px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
 }
 
 .setting-group {
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 .setting-group:last-child {
@@ -157,76 +276,71 @@ body {
 
 .setting-group label {
   display: block;
-  color: #666;
-  font-size: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
 }
 
 .setting-group input[type="range"] {
   width: 100%;
-  height: 4px;
-  background: #e0e0e0;
-  border-radius: 2px;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
   outline: none;
 }
 
-.setting-group input[type="text"],
-.setting-group input[type="file"] {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  font-size: 12px;
+.setting-group input[type="range"]::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  background: #667eea;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-.setting-group input[type="text"]:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-/* 颜色选择器 */
 .color-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-label {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.color-label {
-  display: flex !important;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 0 !important;
-  cursor: pointer;
-}
-
 .color-label input[type="color"] {
-  width: 30px;
-  height: 24px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  width: 40px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  padding: 0;
 }
 
-#text-color-display {
-  font-family: monospace;
+.color-label span {
   font-size: 12px;
-  color: #888;
+  color: #666;
 }
 
-/* 对齐按钮 */
+.setting-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
 .align-options {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .align-btn {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
   background: white;
-  color: #666;
   font-size: 14px;
   cursor: pointer;
   transition: all 0.3s;
@@ -237,40 +351,40 @@ body {
 }
 
 .align-btn.active {
-  background: #667eea;
-  color: white;
   border-color: #667eea;
+  background: #f0f0ff;
 }
 
-/* 清除按钮 */
+.setting-group input[type="file"] {
+  display: block;
+  margin-bottom: 8px;
+}
+
 .clear-btn {
-  margin-top: 4px;
-  padding: 4px 8px;
-  background: #f0f0f0;
-  color: #888;
-  border: none;
-  border-radius: 4px;
-  font-size: 11px;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .clear-btn:hover {
-  background: #e0e0e0;
+  background: #f5f5f5;
 }
 
-/* 主按钮 */
+/* 生成按钮 */
 .generate-btn {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  margin-top: 10px;
 }
 
 .generate-btn:hover {
@@ -278,92 +392,203 @@ body {
   box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
 }
 
+.generate-btn:active {
+  transform: translateY(0);
+}
+
 /* 预览区 */
 .preview-section {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #eee;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
 }
 
 .preview-section h3 {
-  color: #333;
-  font-size: 13px;
-  margin-bottom: 10px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
 }
 
 .canvas-container {
-  width: 100%;
-  overflow-y: auto;
-  max-height: 350px;
-  border-radius: 8px;
-  padding: 10px;
-  background: #f5f5f5;
   display: flex;
   justify-content: center;
+  margin-bottom: 15px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  max-height: 300px;
+  overflow: auto;
 }
 
-#output-canvas {
+.canvas-container canvas {
   max-width: 100%;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* 下载选项 */
 .download-options {
-  margin-top: 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .download-options label {
-  color: #666;
+  font-size: 13px;
+  color: #555;
+}
+
+.download-options select {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
   font-size: 12px;
 }
 
-#export-format {
+.share-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.share-btn {
   flex: 1;
-  padding: 6px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  font-size: 12px;
-  background: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.share-btn:hover {
+  background: #f0f0f0;
+  border-color: #667eea;
 }
 
 .download-btn {
   width: 100%;
-  margin-top: 10px;
-  padding: 11px;
-  background: #4CAF50;
-  color: white;
+  padding: 12px;
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: bold;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .download-btn:hover {
-  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
 }
 
-/* 滚动条样式 */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* 历史记录 */
+.history-section {
+  margin-top: 15px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
+.history-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #eee;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #c0c0c0;
-  border-radius: 3px;
+.history-list-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #a0a0a0;
+.history-list-item .history-text {
+  flex: 1;
+  font-size: 12px;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-list-item .history-date {
+  font-size: 10px;
+  color: #999;
+}
+
+#clear-history-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+  background: white;
+  color: #ff6b6b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#clear-history-btn:hover {
+  background: #fff5f5;
+}
+
+/* 批量处理 */
+.batch-section {
+  margin-top: 15px;
+}
+
+.batch-content textarea {
+  width: 100%;
+  height: 100px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: none;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+#batch-generate-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#download-all-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#batch-progress {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.batch-tip {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #888;
+  line-height: 1.5;
 }
