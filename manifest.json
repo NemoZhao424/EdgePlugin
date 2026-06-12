@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "网页金句",
-  "version": "2.0.0",
-  "description": "将网页文字导出为精美图片 - 支持右键快速生成、自定义样式、多格式导出",
+  "version": "3.0.0",
+  "description": "将网页文字导出为精美图片 - 支持多尺寸、渐变效果、批量处理、历史记录",
   "permissions": [
     "contextMenus",
     "activeTab",
